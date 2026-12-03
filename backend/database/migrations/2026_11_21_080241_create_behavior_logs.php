@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('id_user', 255);
             $table->double('error_rate');
             $table->bigInteger('feature_usage');
-            $table->bigInteger('idle_time');
-            $table->bigInteger('task_time');
+            $table->double('idle_time');
+            $table->double('task_time');
             $table->bigInteger('device_screen');
             $table->double('latency_rate');
             $table->timestamps();

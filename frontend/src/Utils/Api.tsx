@@ -16,8 +16,8 @@ interface ResponsePingInterface{
   duration:number
 }
 export const checkApi = () => {
-  if (behaviorStore.getLatencyRateListLen() <= 10){
-    api.get("/ping")
+  if (behaviorStore.getLatencyRateListLen() <= 5 && behaviorStore.getSession() == null || behaviorStore.getSession()?.latencyMs == null){
+     api.get("/ping")
     .then((res:AxiosResponse<ResponsePingInterface>) => {
       behaviorStore.trackLatencyDuration(res.duration ?? 0);
     }).catch(() => {

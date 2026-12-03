@@ -20,7 +20,8 @@ Route::get("/user-management/get", [UserController::class, 'index'])
 
 
 Route::post("/login", [AuthenticationController::class, 'index'])->name('login');
-Route::post("/register", [AuthenticationController::class, 'store'])->name('login');
+Route::post("/register", [AuthenticationController::class, 'store'])->name('register');
+Route::get('/ping', fn () => response('ok'));
 
 Route::middleware(['auth:sanctum', RefreshSanctumToken::class])->group(function (){
     Route::delete("/author/delete/{id}", [AuthorController::class, 'destroy']);
@@ -33,7 +34,6 @@ Route::middleware(['auth:sanctum', RefreshSanctumToken::class])->group(function 
     Route::get("/book/get/{id}", [BookController::class, 'getOne']);
     Route::get("/category/get", [CategoryController::class, 'index']);
     Route::get("/category/get/{id}", [CategoryController::class, 'getOne']);
-    Route::get("/ping", function (){return response()->json(["ok"]);});
     Route::get("/role/get", [RoleController::class, 'index']);
     Route::get("/user-management/get", [UserController::class, 'index']);
     Route::get("/user-management/get/{id}", [UserController::class, 'getOne']);
@@ -49,5 +49,6 @@ Route::middleware(['auth:sanctum', RefreshSanctumToken::class])->group(function 
     Route::post("/user-management/create", [UserController::class, 'store']);
     Route::post("/behavior-logs/create", [BehaviorLogsController::class, 'store']);
 });
+
 
 

@@ -102,6 +102,10 @@ export class BehaviorStore {
     return this.state !== null;
   }
 
+  getSession():BehaviorState | null{
+    return this.state;
+  }
+
   // ------------------------------------------------------------
   // Pencatat. Semuanya diabaikan bila belum ada sesi atau data sudah
   // terkirim, sehingga kegagalan login tidak ikut menaikkan error_rate.
@@ -120,16 +124,14 @@ export class BehaviorStore {
   }
 
   trackLatencyDuration(duration:number):void{
-    if(this.getLatencyRateListLen() < 10){
+    if(this.getLatencyRateListLen() < 5){
       latencyCount.push(duration);
       return;
     }
 
-    const totalLatency = latencyCount.reduce((prev, curr) => {
-      return prev + curr; 
-    });
+    const medianLatencyCount = (this.getLatencyRateListLen() + 1) / 2;
 
-    this.state!.latencyMs = Math.round(totalLatency/this.getLatencyRateListLen());
+    this.state!.latencyMs = Math.round(latencyCount[medianLatencyCount]);
     this.persist();
   }
 
@@ -147,9 +149,6 @@ export class BehaviorStore {
     return latencyCount.length;
   }
 
-  getSession():void{
-    console.log(this.state);
-  }
 
   recordActivity(): void {
     if (!this.isRecording()) return;

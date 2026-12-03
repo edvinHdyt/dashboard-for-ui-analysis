@@ -19,6 +19,10 @@ import { HandleLogout } from './Utils/HandleLogout'
 
 const router = createBrowserRouter([
   {
+    path:'/',
+    element: <Navigate to="admin" replace/>
+  },
+  {
    path: 'admin',
    element: <MainLayout />,
    children: [

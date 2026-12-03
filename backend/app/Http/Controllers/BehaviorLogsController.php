@@ -35,8 +35,7 @@ class BehaviorLogsController extends Controller
         if ($request->attempt_count > 0){
             $errorRate = $request->error_count / $request->attempt_count;
         }
-
-        $latencyRate = $request->latency_rate == null ? 0 : $request->latency_rate/1000;
+        $latencyRate = $request->latency_rate == null ? 0 : $request->latency_rate;
 
         BehaviorLogsModel::updateOrCreate([
             'id_user' => $request->id_user
