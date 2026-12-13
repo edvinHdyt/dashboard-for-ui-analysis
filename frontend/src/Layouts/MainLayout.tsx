@@ -1,4 +1,4 @@
-import {Navigate, Outlet, useLocation, useMatches} from "react-router";
+import {Navigate, Outlet, useMatches} from "react-router";
 import { SidebarAdmin, NavbarAdmin } from "./Navigations/NavigationAdmin";
 import { useEffect, useState } from "react";
 import { ModalAlertMsg, ModalDelete } from "../Components/Modals";
@@ -29,7 +29,6 @@ function MainLayout(){
     const authData = getCryptoStorage<AuthStorage>("auth");
 
     useBehaviorTracker();
-    const location = useLocation();
     const matches = useMatches();
 
     useEffect(() => {

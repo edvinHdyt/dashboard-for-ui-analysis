@@ -69,7 +69,7 @@ const ModalAlertMsg = ({
     closeAlertModal,
 }: modalAlertMsgProps) => {    
     useEffect(() => {
-        let timerId: number | undefined;
+        let timerId: ReturnType<typeof setTimeout>;
 
         if (isModalAlertOpen){
             timerId = setTimeout(() => {

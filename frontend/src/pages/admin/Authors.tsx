@@ -6,7 +6,7 @@ import { useNavigate, useOutletContext } from "react-router";
 import React, { useEffect, useState } from "react";
 import type { MainLayoutContext } from "../../Layouts/MainLayout";
 import { isAdmin, isSuperAdmin } from "../../Utils/CheckRole";
-import api, { checkApi } from "../../Utils/Api";
+import api from "../../Utils/Api";
 import { behaviorStore } from "../../Utils/behaviorStore";
 
 export interface AuthorsInterface {
@@ -93,7 +93,7 @@ const Authors = () => {
     const columns:TableColumn<AuthorsInterface>[] = [
         {
             name:"No",
-            cell: (row, index)=>index + 1
+            cell: (_, index)=>index + 1
         },
         {
             name: 'Name',
